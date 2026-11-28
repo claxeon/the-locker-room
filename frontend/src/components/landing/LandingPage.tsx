@@ -253,6 +253,9 @@ function RadarDemo() {
             const lp = polar(axisAngle(i), 100, labelR, cx, cy)
             const isLeft  = lp.x < cx - 8
             const isRight = lp.x > cx + 8
+            // Align side labels inward from the viewBox edges, not outward from the spokes.
+            const labelX = isLeft ? 4 : isRight ? cx * 2 - 4 : cx
+            const labelY = lp.y + 4 + (isLeft || isRight ? (lp.y < cy ? -6 : 6) : 0)
             const score = prog.scores[i]
             return (
               <g key={label}>
@@ -272,9 +275,9 @@ function RadarDemo() {
                   </motion.g>
                 )}
                 <text
-                  x={lp.x} y={lp.y + 4}
-                  textAnchor={isLeft ? 'end' : isRight ? 'start' : 'middle'}
-                  fontSize="6.5" fontWeight="600" letterSpacing="0.08em"
+                  x={labelX} y={labelY}
+                  textAnchor={isLeft ? 'start' : isRight ? 'end' : 'middle'}
+                  fontSize="7.5" fontWeight="600" letterSpacing="0.08em"
                   fill={MUTED} fontFamily="Satoshi, Inter, sans-serif"
                 >
                   {label}
